@@ -19,25 +19,26 @@ function christmasTrip(){
  return {id:crypto.randomUUID(),name:'New York · Christmas',start:'2026-12-22',end:'2026-12-26',hotel:structuredClone(CHRISTMAS_HOTEL),days,christmasRevision:2};
 }
 // Only confirmed published hours produce an open/closed label. Others stay unverified.
-const CHRISTMAS_HOURS={
- 'Museum of Modern Art (MoMA)':{byDate:{'2026-12-24':'10:30 AM–3 PM','2026-12-25':null,'2026-12-26':'9:30 AM–7 PM'},label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/'},
- 'Whitney Museum of American Art':{byDate:{'2026-12-22':'10:30 AM–6 PM','2026-12-24':'10:30 AM–5 PM','2026-12-25':null},label:'10:30 AM–6 PM',source:'https://whitney.org/visit'},
- 'The Metropolitan Museum of Art':{byDate:{'2026-12-23':null,'2026-12-25':null},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},
+const VISIT_HOURS={
+ 'Museum of Modern Art (MoMA)':{byDate:{'2026-12-24':'10:30 AM–3 PM','2026-12-25':null,'2026-12-26':'9:30 AM–7 PM','2026-12-31':'9:30 AM–7 PM','2027-01-01':'9:30 AM–8:30 PM'},label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/'},
+ 'Whitney Museum of American Art':{byDate:{'2026-12-22':'10:30 AM–6 PM','2026-12-24':'10:30 AM–5 PM','2026-12-25':null,'2026-12-31':'10:30 AM–5 PM'},label:'10:30 AM–6 PM',source:'https://whitney.org/visit'},
+ 'The Metropolitan Museum of Art':{byDate:{'2026-12-23':null,'2026-12-25':null,'2027-01-01':null,'2027-01-02':'10 AM–9 PM'},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},
  'Guggenheim Museum':{byDate:{'2026-12-24':'10:30 AM–4 PM','2026-12-25':null,'2026-12-26':'9:30 AM–6:30 PM'},source:'https://www.guggenheim.org/plan-your-visit'},
- 'Chelsea Market':{byDate:{'2026-12-25':null},label:'7 AM–10 PM',source:'https://www.chelseamarket.com/visit'},
+ 'Chelsea Market':{byDate:{'2026-12-25':null,'2026-12-31':'7 AM–10 PM','2027-01-01':'7 AM–10 PM'},label:'7 AM–10 PM',source:'https://www.chelseamarket.com/visit'},
  'Little Island':{label:'6 AM–9 PM',source:'https://littleisland.org/rules-faq/'},
  'Black Seed Bagels':{byDate:{'2026-12-24':'7 AM–2 PM','2026-12-25':null},label:'7 AM–4 PM',source:'https://www.blackseedbagels.com/nolita-bagel-coffee-shop/'},
  'KITH Manhattan':{label:'11 AM–9 PM',source:'https://kith.com/pages/kith-manhattan'},
  'Aimé Leon Dore':{label:'11 AM–7 PM',source:'https://www.aimeleondore.com/pages/store-new-york'},
  'Blue Bottle Coffee at Hudson Yards':{label:'7 AM–8 PM',source:'https://bluebottlecoffee.com/cafes/hudson-yards'},
+ 'Printemps New York':{label:'10 AM–7 PM',source:'https://us.printemps.com/visit/faqs'},
  'Statue City Cruises ferry':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'},
  'Statue of Liberty / Liberty Island':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'}
 };
 function stopHours(stop,visitDate){
- const info=CHRISTMAS_HOURS[stop.name];
+ const info=VISIT_HOURS[stop.name];
  if(!info)return {label:'Hours unverified',status:'Check hours',source:null};
  const specific=info.byDate?.[visitDate];
- if(specific===null)return {label:'Closed Christmas Day',status:'Closed',source:info.source};
+ if(specific===null)return {label:'Closed on this date',status:'Closed',source:info.source};
  const label=specific||info.label;
  return {label:label||'Hours vary; check schedule',status:specific?'Published hours':label?'Regular hours; holiday unconfirmed':'Check hours',source:info.source};
 }
