@@ -57,7 +57,8 @@ Object.assign(VISIT_HOURS,{
  'LOS TACOS No.1':{weekly:['11 AM–10 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM'],source:'https://www.lostacos1.com/location/noho/'},
  'Century 21':{weekly:['11 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM'],byDate:{'2026-12-22':'9 AM–10 PM','2026-12-23':'9 AM–10 PM','2026-12-24':'9 AM–6 PM','2026-12-25':null,'2026-12-26':'9 AM–10 PM','2026-12-31':'9 AM–7 PM','2027-01-01':'10 AM–9 PM'},source:'https://c21stores.com/pages/contact'},
  'Lombardi’s Pizza':{weekly:['11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–12 AM','11:30 AM–12 AM'],source:'https://www.firstpizza.com/contact-us'},
- 'Tiffany & Co. The Landmark':{weekly:['11 AM–8 PM','10 AM–9 PM','10 AM–9 PM','10 AM–9 PM','10 AM–6 PM','10 AM–8 PM','10 AM–8 PM'],source:'https://www.tiffany.com/stores/en/united-states/new-york-the-landmark-fifth-avenue-1'},
+ 'Hudson Yards & Vessel':{weekly:['9 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–8 PM','11 AM–8 PM','9 AM–8 PM','9 AM–8 PM'],byDate:{'2026-12-23':'11 AM–9 PM','2026-12-24':'11 AM–9 PM','2026-12-25':'11 AM–9 PM','2026-12-26':'11 AM–9 PM','2026-12-31':'11 AM–9 PM','2027-01-01':'11 AM–9 PM'},source:'https://www.vesselnyc.com/'},
+  'Tiffany & Co. The Landmark':{weekly:['11 AM–8 PM','10 AM–9 PM','10 AM–9 PM','10 AM–9 PM','10 AM–6 PM','10 AM–8 PM','10 AM–8 PM'],source:'https://www.tiffany.com/stores/en/united-states/new-york-the-landmark-fifth-avenue-1'},
  'Supreme':{weekly:['12 PM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://supreme.com/stores?name=Supreme&store_id=4'},
  'Lysée':{weekly:['11 AM–7 PM','11 AM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–8 PM','11 AM–8 PM'],source:'https://www.lyseenyc.com/faq'}
 });
