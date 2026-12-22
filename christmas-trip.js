@@ -2,9 +2,9 @@
 const CHRISTMAS_HOTEL={name:'Royalton New York',address:'44 W 44th St, New York, NY 10036',lat:40.7554,lon:-73.9828};
 const CHRISTMAS_GROUPS=[
  ['Grand Central Terminal','Shake Shack at Grand Central','Magnolia Bakery at Grand Central','SUMMIT One Vanderbilt','Rockefeller Christmas Tree'],
- ['The Battery / ferry terminal','Statue City Cruises ferry','Statue of Liberty / Liberty Island','Charging Bull','Wall Street','Printemps New York','9/11 Memorial','Oculus','Century 21','Dover Street Market New York','Lysée'],
- ['Museum of Modern Art (MoMA)','Louis Vuitton 57th Street','Tiffany & Co. The Landmark','The Plaza Hotel','Ralph Lauren Men’s Flagship','Ralph Lauren Women’s & Home','Ralph’s Coffee, Madison Avenue','Madison Avenue stroll','Guggenheim Museum','The Metropolitan Museum of Art','Whitney Museum of American Art'],
- ['Hudson Yards & Vessel','Blue Bottle Coffee at Hudson Yards','Chelsea Market','Little Island','DUMBO / Washington Street','Peter Luger Steak House'],
+ ['The Battery / ferry terminal','Statue City Cruises ferry','Statue of Liberty / Liberty Island','Charging Bull','Wall Street','Printemps New York','9/11 Memorial','Oculus','Century 21','Dover Street Market New York','Lysée','Peter Luger Steak House'],
+ ['Blue Bottle Coffee at Hudson Yards','Chelsea Market','Museum of Modern Art (MoMA)','Louis Vuitton 57th Street','Tiffany & Co. The Landmark','The Plaza Hotel','Ralph Lauren Men’s Flagship','Ralph Lauren Women’s & Home','Ralph’s Coffee, Madison Avenue','Madison Avenue stroll','Guggenheim Museum','The Metropolitan Museum of Art','Whitney Museum of American Art'],
+ ['Hudson Yards & Vessel','Little Island','DUMBO / Washington Street'],
  ['Black Seed Bagels','Apollo Bagels','Supreme','Aimé Leon Dore','Buck Mason Nolita','Lombardi’s Pizza','Stüssy','Prada Broadway Epicenter','SoHo free shopping','A Pasta Bar','RAKU SOHO','KITH Manhattan','LOS TACOS No.1']
 ];
 function christmasTrip(){
@@ -16,14 +16,20 @@ function christmasTrip(){
  days[0].stops.splice(1,0,hotelStop('Hotel arrival & check-in','After JFK transfer','Royalton check-in starts at 3 PM.'));
  days[4].stops.push(hotelStop('Hotel / collect luggage','17:00','Collect bags and head to JFK. Allow extra time for holiday traffic.'));
  days[4].stops.push({id:crypto.randomUUID(),name:'JFK return flight',time:'20:59',lat:40.6413,lon:-73.7781,note:'Return flight departs at 8:59 PM.',image:'',visited:false});
- return {id:crypto.randomUUID(),name:'New York · Christmas',start:'2026-12-22',end:'2026-12-26',hotel:structuredClone(CHRISTMAS_HOTEL),days,christmasRevision:1};
+ return {id:crypto.randomUUID(),name:'New York · Christmas',start:'2026-12-22',end:'2026-12-26',hotel:structuredClone(CHRISTMAS_HOTEL),days,christmasRevision:2};
 }
 // Only confirmed published hours produce an open/closed label. Others stay unverified.
 const CHRISTMAS_HOURS={
- 'Museum of Modern Art (MoMA)':{label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/tips'},
+ 'Museum of Modern Art (MoMA)':{byDate:{'2026-12-24':'10:30 AM–3 PM','2026-12-25':null,'2026-12-26':'9:30 AM–7 PM'},label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/'},
  'Whitney Museum of American Art':{byDate:{'2026-12-22':'10:30 AM–6 PM','2026-12-24':'10:30 AM–5 PM','2026-12-25':null},label:'10:30 AM–6 PM',source:'https://whitney.org/visit'},
- 'The Metropolitan Museum of Art':{byDate:{'2026-12-25':null},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},
+ 'The Metropolitan Museum of Art':{byDate:{'2026-12-23':null,'2026-12-25':null},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},
  'Guggenheim Museum':{byDate:{'2026-12-24':'10:30 AM–4 PM','2026-12-25':null,'2026-12-26':'9:30 AM–6:30 PM'},source:'https://www.guggenheim.org/plan-your-visit'},
+ 'Chelsea Market':{byDate:{'2026-12-25':null},label:'7 AM–10 PM',source:'https://www.chelseamarket.com/visit'},
+ 'Little Island':{label:'6 AM–9 PM',source:'https://littleisland.org/rules-faq/'},
+ 'Black Seed Bagels':{byDate:{'2026-12-24':'7 AM–2 PM','2026-12-25':null},label:'7 AM–4 PM',source:'https://www.blackseedbagels.com/nolita-bagel-coffee-shop/'},
+ 'KITH Manhattan':{label:'11 AM–9 PM',source:'https://kith.com/pages/kith-manhattan'},
+ 'Aimé Leon Dore':{label:'11 AM–7 PM',source:'https://www.aimeleondore.com/pages/store-new-york'},
+ 'Blue Bottle Coffee at Hudson Yards':{label:'7 AM–8 PM',source:'https://bluebottlecoffee.com/cafes/hudson-yards'},
  'Statue City Cruises ferry':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'},
  'Statue of Liberty / Liberty Island':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'}
 };
@@ -33,5 +39,5 @@ function stopHours(stop,visitDate){
  const specific=info.byDate?.[visitDate];
  if(specific===null)return {label:'Closed Christmas Day',status:'Closed',source:info.source};
  const label=specific||info.label;
- return {label:label||'Hours vary; check schedule',status:specific?'Published hours':label?'Regular hours':'Check hours',source:info.source};
+ return {label:label||'Hours vary; check schedule',status:specific?'Published hours':label?'Regular hours; holiday unconfirmed':'Check hours',source:info.source};
 }
