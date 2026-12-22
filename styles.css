@@ -18,3 +18,5 @@
 
 /* Apply the selected Korean font when the language toggle sets html lang="ko". */
 html[lang="ko"] body,html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"] textarea,html[lang="ko"] select{font-family:"Gowun Dodum",sans-serif}
+
+.hours-status.open{color:#167a42;font-weight:800}.hours-status.closed{color:#a53931;font-weight:800}.hours-status.unknown{color:#6b716c;font-weight:700}

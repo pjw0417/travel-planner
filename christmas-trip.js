@@ -34,11 +34,46 @@ const VISIT_HOURS={
  'Statue City Cruises ferry':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'},
  'Statue of Liberty / Liberty Island':{byDate:{'2026-12-25':null},source:'https://statuecitycruises.com/plan-your-visit/schedule/'}
 };
-function stopHours(stop,visitDate){
- const info=VISIT_HOURS[stop.name];
- if(!info)return {label:'Hours unverified',status:'Check hours',source:null};
- const specific=info.byDate?.[visitDate];
- if(specific===null)return {label:'Closed on this date',status:'Closed',source:info.source};
- const label=specific||info.label;
- return {label:label||'Hours vary; check schedule',status:specific?'Published hours':label?'Regular hours; holiday unconfirmed':'Check hours',source:info.source};
+// Regular schedules are used only on non-holiday dates. Holiday hours require a dated source.
+Object.assign(VISIT_HOURS,{
+ 'Grand Central Terminal':{label:'5:15 AM–2 AM',source:'https://grandcentralterminal.com/visit/'},
+ 'Shake Shack at Grand Central':{label:'7:30 AM–1 AM',source:'https://shakeshack.com/location/grand-central-terminal'},
+ 'Magnolia Bakery at Grand Central':{label:'8 AM–9 PM',source:'https://www.magnoliabakery.com/blogs/stores/grand-central-terminal'},
+ 'SUMMIT One Vanderbilt':{label:'8 AM–12 AM',source:'https://info.summitov.com/faq/What-are-SUMMIT-One-Vanderbilts-Hours-of-Operation/'},
+ 'Louis Vuitton 57th Street':{byDate:{'2026-12-25':null},label:'10 AM–9 PM',source:'https://us.louisvuitton.com/eng-us/point-of-sale/usa/louis-vuitton-new-york-5th-avenue'},
+ 'Ralph Lauren Men’s Flagship':{weekly:['12 PM–6 PM','10 AM–6 PM','10 AM–6 PM','10 AM–6 PM','10 AM–6 PM','10 AM–7 PM','10 AM–7 PM'],source:'https://www.ralphlauren.com/locations/US/New%2520York/820'},
+ 'Ralph Lauren Women’s & Home':{weekly:['12 PM–6 PM','10 AM–6 PM','10 AM–6 PM','11 AM–6 PM','10 AM–6 PM','10 AM–7 PM','10 AM–7 PM'],source:'https://www.ralphlauren.com/locations/US/New%20York/8088'},
+ 'Dover Street Market New York':{weekly:['12 PM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://newyork.doverstreetmarket.com/pages/locations'},
+ 'KITH Manhattan':{weekly:['11 AM–8 PM','11 AM–9 PM','11 AM–9 PM','11 AM–9 PM','11 AM–9 PM','11 AM–9 PM','11 AM–9 PM'],source:'https://kith.com/pages/kith-manhattan'},
+ 'Aimé Leon Dore':{weekly:['12 PM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://www.aimeleondore.com/pages/store-new-york'},
+ 'Black Seed Bagels':{byDate:{'2026-12-24':'7 AM–2 PM','2026-12-25':null},label:'7 AM–4 PM',source:'https://www.blackseedbagels.com/nolita-bagel-coffee-shop/'},
+ 'Printemps New York':{label:'10 AM–7 PM',source:'https://us.printemps.com/visit/faqs'},
+ 'Blue Bottle Coffee at Hudson Yards':{weekly:['7 AM–8 PM','7 AM–8 PM','7 AM–8 PM','7 AM–8 PM','7 AM–8 PM','7 AM–8 PM','8 AM–7 PM'],source:'https://bluebottlecoffee.com/cafes/hudson-yards'},
+ 'Buck Mason Nolita':{weekly:['11 AM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','10 AM–7 PM'],source:'https://www.buckmason.com/pages/buck-mason-new-york-nolita'},
+ 'Stüssy':{weekly:['12 PM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://www.stussy.com/blogs/chapters/stussy-new-york'},
+ 'Prada Broadway Epicenter':{weekly:['12 PM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://www.prada.com/ch/en/store-locator/united-states/prada_new_york_broadway/s306.html'},
+ 'Apollo Bagels':{label:'7 AM–5 PM',source:'https://apollobagels.com/locations'},
+ 'RAKU SOHO':{weekly:['11:30 AM–9:30 PM','5 PM–9:30 PM','12 PM–9:30 PM','12 PM–9:30 PM','12 PM–9:30 PM','12 PM–10 PM','11:30 AM–10 PM'],source:'https://www.rakunyc.com/'},
+ 'LOS TACOS No.1':{weekly:['11 AM–10 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM','11 AM–11 PM'],source:'https://www.lostacos1.com/location/noho/'},
+ 'Century 21':{weekly:['11 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM','9 AM–9 PM'],byDate:{'2026-12-22':'9 AM–10 PM','2026-12-23':'9 AM–10 PM','2026-12-24':'9 AM–6 PM','2026-12-25':null,'2026-12-26':'9 AM–10 PM','2026-12-31':'9 AM–7 PM','2027-01-01':'10 AM–9 PM'},source:'https://c21stores.com/pages/contact'},
+ 'Lombardi’s Pizza':{weekly:['11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–10 PM','11:30 AM–12 AM','11:30 AM–12 AM'],source:'https://www.firstpizza.com/contact-us'},
+ 'Tiffany & Co. The Landmark':{weekly:['11 AM–8 PM','10 AM–9 PM','10 AM–9 PM','10 AM–9 PM','10 AM–6 PM','10 AM–8 PM','10 AM–8 PM'],source:'https://www.tiffany.com/stores/en/united-states/new-york-the-landmark-fifth-avenue-1'},
+ 'Supreme':{weekly:['12 PM–6 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM','11 AM–7 PM'],source:'https://supreme.com/stores?name=Supreme&store_id=4'},
+ 'Lysée':{weekly:['11 AM–7 PM','11 AM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–6 PM','11 AM–8 PM','11 AM–8 PM'],source:'https://www.lyseenyc.com/faq'}
+});
+const HOLIDAY_DATES=new Set(['2026-12-24','2026-12-25','2026-12-31','2027-01-01']);
+const koreanTime=value=>value.replace(/(\d{1,2})(?::(\d{2}))? (AM|PM)/g,(_,hour,minute,period)=>`${period==='AM'?'오전':'오후'} ${hour}시${minute?` ${minute}분`:''}`);
+function stopHours(stop,visitDate,lang='en'){
+ const ko=lang==='ko',info=VISIT_HOURS[stop.name];
+ const unknown={kind:'unknown',text:ko?'영업시간 확인 필요':'Hours not confirmed',source:null};
+ if(!info)return unknown;
+ const hasSpecific=Object.prototype.hasOwnProperty.call(info.byDate||{},visitDate);
+ if(hasSpecific&&info.byDate[visitDate]===null)return {kind:'closed',text:ko?'오늘 휴무':'Closed today',source:info.source};
+ const weekday=new Date(visitDate+'T12:00:00').getDay();
+ const hours=hasSpecific?info.byDate[visitDate]:info.weekly?.[weekday]??info.label;
+ if(!hours)return {...unknown,source:info.source};
+ if(HOLIDAY_DATES.has(visitDate)&&!hasSpecific)return {kind:'unknown',text:ko?`공휴일 영업 미확인 · 일반 ${koreanTime(hours)}`:`Holiday hours unconfirmed · usually ${hours}`,source:info.source};
+ const [from,to]=hours.split('–');
+ if(!to)return {kind:'unknown',text:ko?`영업시간 ${hours} · 확인 필요`:`Hours ${hours} · check schedule`,source:info.source};
+ return {kind:'open',text:ko?`오늘 영업 ${koreanTime(from)}부터 ${koreanTime(to)}까지`:`Open today from ${from} to ${to}`,source:info.source};
 }
