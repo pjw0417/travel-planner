@@ -1,5 +1,18 @@
 // Five-day Christmas itinerary. Reuses every place from the original plan.
 const CHRISTMAS_HOTEL={name:'Royalton New York',address:'44 W 44th St, New York, NY 10036',lat:40.7554,lon:-73.9828};
+const CHRISTMAS_KO_DAYS=[
+ ['도착과 미드타운','오후 2시 13분 JFK 공항 도착. 수하물을 찾고 로열턴 뉴욕 호텔까지 이동할 시간을 넉넉히 잡으세요.'],
+ ['항구와 로어맨해튼','자유의 여신상 페리와 다운타운 쇼핑은 크리스마스 전에 계획했습니다. 페리를 미리 예약하세요.'],
+ ['박물관과 5번가','일정이 빡빡합니다. 가장 가고 싶은 박물관과 매장을 우선하고 크리스마스이브 영업시간을 확인하세요.'],
+ ['크리스마스 동네 산책','야외 명소와 동네 산책 위주입니다. 실내 장소의 휴일 영업 여부를 확인하세요.'],
+ ['소호와 귀국','쇼핑과 식사 후 짐을 찾아 오후 8시 59분 귀국 항공편을 위해 공항으로 이동하세요.']
+];
+const CHRISTMAS_KO_STOPS={
+ 'JFK arrival':['JFK 공항 도착','오후 2시 13분 JFK 공항 도착. 입국 심사, 수하물 찾기, 호텔 이동 시간을 넉넉히 잡으세요.'],
+ 'Hotel arrival & check-in':['호텔 도착 및 체크인','로열턴 호텔 체크인은 오후 3시부터 가능합니다.'],
+ 'Hotel / collect luggage':['호텔에서 짐 찾기','짐을 찾아 JFK 공항으로 이동하세요. 연휴 교통 혼잡을 고려해 여유 있게 출발하세요.'],
+ 'JFK return flight':['JFK 출발 귀국 항공편','귀국 항공편은 오후 8시 59분에 출발합니다.']
+};
 const CHRISTMAS_GROUPS=[
  ['Grand Central Terminal','Shake Shack at Grand Central','Magnolia Bakery at Grand Central','SUMMIT One Vanderbilt','Rockefeller Christmas Tree'],
  ['The Battery / ferry terminal','Statue City Cruises ferry','Statue of Liberty / Liberty Island','Charging Bull','Wall Street','Printemps New York','9/11 Memorial','Oculus','Century 21','Dover Street Market New York','Lysée','Peter Luger Steak House'],
@@ -11,12 +24,13 @@ function christmasTrip(){
  const source=revisedInitial.days.flatMap(day=>day.stops);
  const byName=new Map(source.map(stop=>[stop.name,stop]));
  const hotelStop=(name,time,note)=>({id:crypto.randomUUID(),name,time,lat:CHRISTMAS_HOTEL.lat,lon:CHRISTMAS_HOTEL.lon,address:CHRISTMAS_HOTEL.address,note,image:'',visited:false});
- const days=CHRISTMAS_GROUPS.map((names,i)=>({title:['Arrival & Midtown','Harbor & Lower Manhattan','Museums & Fifth Avenue','Christmas neighborhoods','SoHo & departure'][i],note:['JFK arrival at 2:13 PM. Allow time for bags and travel to the Royalton.','Ferry and downtown shops are scheduled before Christmas Day. Book the ferry in advance.','A full day: prioritize your favorite museums and shops; confirm Christmas Eve hours.','Outdoor sights and neighborhood walks; indoor holiday availability needs checking.','Shop and eat before collecting bags for your 8:59 PM flight.'][i],tips:[],stops:names.map(name=>{const stop=structuredClone(byName.get(name));stop.visited=false;stop.time='Flexible';stop.note=(stop.note?stop.note+' ':'')+'Check holiday hours and reservations before visiting.';return stop})}));
+ const days=CHRISTMAS_GROUPS.map((names,i)=>({title:['Arrival & Midtown','Harbor & Lower Manhattan','Museums & Fifth Avenue','Christmas neighborhoods','SoHo & departure'][i],titleKo:CHRISTMAS_KO_DAYS[i][0],note:['JFK arrival at 2:13 PM. Allow time for bags and travel to the Royalton.','Ferry and downtown shops are scheduled before Christmas Day. Book the ferry in advance.','A full day: prioritize your favorite museums and shops; confirm Christmas Eve hours.','Outdoor sights and neighborhood walks; indoor holiday availability needs checking.','Shop and eat before collecting bags for your 8:59 PM flight.'][i],noteKo:CHRISTMAS_KO_DAYS[i][1],tips:[],tipsKo:[],stops:names.map(name=>{const stop=structuredClone(byName.get(name));stop.visited=false;stop.time='Flexible';stop.timeKo='시간 조정 가능';stop.note=(stop.note?stop.note+' ':'')+'Check holiday hours and reservations before visiting.';stop.noteKo=(stop.noteKo?stop.noteKo+' ':'')+'방문 전 휴일 영업시간과 예약 여부를 확인하세요.';return stop})}));
  days[0].stops.unshift(hotelStop('JFK arrival','14:13','Flight arrives at JFK at 2:13 PM. Allow time for immigration, bags, and travel.'));
  days[0].stops.splice(1,0,hotelStop('Hotel arrival & check-in','After JFK transfer','Royalton check-in starts at 3 PM.'));
  days[4].stops.push(hotelStop('Hotel / collect luggage','17:00','Collect bags and head to JFK. Allow extra time for holiday traffic.'));
  days[4].stops.push({id:crypto.randomUUID(),name:'JFK return flight',time:'20:59',lat:40.6413,lon:-73.7781,note:'Return flight departs at 8:59 PM.',image:'',visited:false});
- return {id:crypto.randomUUID(),name:'New York · Christmas',start:'2026-12-22',end:'2026-12-26',hotel:structuredClone(CHRISTMAS_HOTEL),days,christmasRevision:2};
+ for(const day of days)for(const stop of day.stops){const translated=CHRISTMAS_KO_STOPS[stop.name];if(translated){stop.nameKo=translated[0];stop.noteKo=translated[1];if(stop.time==='After JFK transfer')stop.timeKo='JFK 공항에서 이동 후'}}
+ return {id:crypto.randomUUID(),name:'New York · Christmas',nameKo:'뉴욕 · 크리스마스',start:'2026-12-22',end:'2026-12-26',hotel:{...CHRISTMAS_HOTEL,nameKo:'로열턴 뉴욕'},days,christmasRevision:3};
 }
 // Only confirmed published hours produce an open/closed label. Others stay unverified.
 const VISIT_HOURS={
