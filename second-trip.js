@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:7,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:8,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -90,7 +90,7 @@ D('Easy departure day','여유로운 출발일','Stay near the hotel, collect lu
 'JFK 항공편은 오후 6:55 출발이지만 탑승과 위탁 수하물 마감은 더 이릅니다. 오후 2:55쯤 터미널 도착을 목표로 오후 1시쯤 호텔을 떠나세요. 열차 시간과 항공사 수하물 마감 시간을 확인하세요.'
 ],[
 S('Hotel checkout / luggage storage','09:30','Check out and leave bags with the hotel counter.'),
-N('Nearby Chelsea or Flatiron browsing','첼시 또는 플랫아이언 가벼운 산책','10:00–11:45',40.7457,-73.9933,'Optional short walk and early lunch near the hotel.','호텔 근처에서 짧게 산책하고 이른 점심 식사.'),
+N('Nearby Chelsea browsing','첼시 가벼운 산책','10:00–11:45',40.7457,-73.9933,'Optional short walk and early lunch near the hotel.','호텔 근처에서 짧게 산책하고 이른 점심 식사.'),
 S('Hotel / collect luggage','11:45–13:00','Pick up all bags and walk to Penn Station by 1 PM.'),
 {...N('Penn Station → Jamaica → JFK','펜역 → 자메이카역 → JFK','13:00–14:55',40.7506,-73.9935,'LIRR from Penn Station to Jamaica; transfer to JFK AirTrain. Allow for queues, waits, and the walk to bag drop.','펜역에서 LIRR로 자메이카역, JFK 에어트레인으로 환승. 줄과 대기, 수하물 카운터까지 이동 시간 포함.','Penn Station, New York, NY 10119'),travelMode:'transit'},
 N('JFK flight departure','JFK 항공편 출발','18:55',40.6413,-73.7781,'Flight departs at 6:55 PM.','오후 6:55 항공편 출발.')
