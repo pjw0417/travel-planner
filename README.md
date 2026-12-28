@@ -28,7 +28,7 @@ No build step or server is needed.
 
 ## Itinerary revisions
 
-The December 31–January 5 second-trip plan is added as a new active trip when this version first opens. It includes the two planned dinners, a full SoHo day, a full DUMBO and Williamsburg day, and a light JFK departure day. Earlier saved trips, custom stops, and visit checkmarks remain available in the trip selector. The update is applied once; later edits to the revised plan are not overwritten on reload.
+The trip selector starts with only the December 31–January 5 second trip and the Christmas trip. Existing browser data is trimmed to those two trips once, preserving their edits and visit checkmarks. The second trip includes the two planned dinners, a full SoHo day, a full DUMBO and Williamsburg day, and a light JFK departure day.
 
 ## Shared place photos
 
