@@ -1,9 +1,9 @@
 const SHARED_PHOTOS={
   "JFK arrival": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "JFK flight departure": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
-  "Hotel arrival & check-in": {"src":"photos/places/55-hilton-fashion-district.jpg","source":"https://commons.wikimedia.org/wiki/File:Hilton_New_York_Fashion_District_2025_jeh.jpg","artist":"Jim.henderson","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
-  "Hotel checkout / luggage storage": {"src":"photos/places/55-hilton-fashion-district.jpg","source":"https://commons.wikimedia.org/wiki/File:Hilton_New_York_Fashion_District_2025_jeh.jpg","artist":"Jim.henderson","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
-  "Hotel / collect luggage": {"src":"photos/places/55-hilton-fashion-district.jpg","source":"https://commons.wikimedia.org/wiki/File:Hilton_New_York_Fashion_District_2025_jeh.jpg","artist":"Jim.henderson","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
+  "Hotel arrival & check-in": {"src":"photos/places/55-hilton-fashion-district.avif"},
+  "Hotel checkout / luggage storage": {"src":"photos/places/55-hilton-fashion-district.avif"},
+  "Hotel / collect luggage": {"src":"photos/places/55-hilton-fashion-district.avif"},
   "Times Square public ball-drop viewing": {"src":"photos/places/04-times-square-nye-venue.jpg","source":"https://commons.wikimedia.org/wiki/File:Times_Square_New_Year%27s_Eve_2023_Numbers_Ball_drop_(52580001173).jpg","artist":"Anthony Quintano","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","context":"area"},
   "Joe’s Pizza Broadway": {"src":"photos/places/51-joes-pizza-broadway.jpg","source":"https://commons.wikimedia.org/wiki/File:Pizzamhnyc.jpg","artist":"Ven-Lib","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
   "Midtown free shopping": {"src":"photos/places/16-rockefeller-christmas-tree.jpg","source":"https://commons.wikimedia.org/wiki/File:Rockefeller_Center_christmas_tree.jpg","artist":"Lechhansl","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0/","context":"area"},
