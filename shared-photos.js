@@ -1,4 +1,19 @@
 const SHARED_PHOTOS={
+  "Statue City Cruises": {
+    "src": "photos/places/19-statue-of-liberty-liberty-island.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_frontal_2.jpg",
+    "artist": "Daniel Schwen",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "Apollo Bagels Williamsburg": {
+    "src": "photos/places/35-apollo-bagels.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Apollo_Bagels_(53716360259).jpg",
+    "artist": "Eden, Janine and Jim",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "context": "area"
+  },
   "Museum of Modern Art (MoMA)": {
     "src": "photos/places/01-museum-of-modern-art-moma.jpg",
     "source": "https://commons.wikimedia.org/wiki/File:Museum_of_Modern_Art,_New_York_City_-_panoramio.jpg",

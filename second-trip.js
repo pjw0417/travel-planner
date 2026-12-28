@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:5,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:6,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -68,7 +68,7 @@ N('Carlotto dinner','카를로토 저녁 식사','18:00',40.7374367,-73.9876492,
 D('Full Brooklyn day','브루클린 하루','DUMBO waterfront in the morning, then Williamsburg shopping and Apollo Bagels.','오전 덤보 강변, 오후 윌리엄스버그 쇼핑과 아폴로 베이글.',[
 'Take the subway or ferry to DUMBO. Walk Washington Street → waterfront → Brooklyn Bridge Park.',
 'Travel from DUMBO to Williamsburg by ferry or subway; budget around 30–45 minutes including waits.',
-'Use the rest of the afternoon for Williamsburg shops. Apollo Bagels at 133 N 7th St is on the shopping route; confirm Sunday holiday hours.'
+'Use the rest of the afternoon for Williamsburg shops. Apollo Bagels at 133 N 7th St is a required stop on the shopping route; confirm Monday holiday hours.'
 ],[
 '지하철이나 페리로 덤보에 가서 워싱턴 스트리트 → 강변 → 브루클린 브리지 파크로 걸으세요.',
 '덤보에서 윌리엄스버그까지 대기 포함 약 30~45분을 잡으세요.',
@@ -96,3 +96,20 @@ S('Hotel / collect luggage','11:45–13:00','Pick up all bags and walk to Penn S
 N('JFK flight departure','JFK 항공편 출발','18:55',40.6413,-73.7781,'Flight departs at 6:55 PM.','오후 6:55 항공편 출발.')
 ])
 ]};
+// These are alternatives within the relevant neighborhood, not extra timed stops.
+secondTrip.days[1].optionalStops=[
+S('SUMMIT One Vanderbilt','Optional · Midtown alternative','Choose this instead of another Midtown attraction; reserve an entry time.'),
+S('Ralph Lauren Men’s Flagship','Optional · Upper East Side detour','Pair with the women’s store if replacing the Midtown shopping block.'),
+S('Ralph Lauren Women’s & Home','Optional · Upper East Side detour','Near the men’s flagship; allow travel back to Sushiichi.'),
+S('Guggenheim Museum','Optional · Upper East Side detour','Choose this or The Met as a longer museum alternative.'),
+S('The Metropolitan Museum of Art','Optional · Upper East Side detour','Allow several hours and leave enough time to reach the 7 PM dinner.')
+];
+secondTrip.days[3].optionalStops=[
+S('RAKU SOHO','Optional · SoHo meal','Nearby udon option if you want to replace lunch or another meal.'),
+S('A Pasta Bar','Optional · SoHo meal','Nearby pasta option; reserve if choosing it instead of another meal.'),
+S('Dover Street Market New York','Optional · near Carlotto','Fashion stop on Lexington Avenue near the dinner area; check Sunday hours.')
+];
+secondTrip.days[5].optionalStops=[
+S('Chelsea Market','Optional · short morning visit','Close to the hotel; visit only if luggage pickup and 1 PM departure stay on schedule.'),
+S('Whitney Museum of American Art','Optional · morning alternative','Requires a longer excursion; choose this instead of other browsing and leave promptly for luggage pickup.')
+];
