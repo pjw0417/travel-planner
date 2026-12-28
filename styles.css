@@ -21,10 +21,12 @@ html[lang="ko"] body,html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3,ht
 
 .hours-status.open{color:#167a42;font-weight:800}.hours-status.closed{color:#a53931;font-weight:800}.hours-status.unknown{color:#6b716c;font-weight:700}
 
-/* Optional suggestions have no visit checkbox, so their content starts at the first column. */
+/* Optional suggestions keep the photo below the full-width description. */
 #optionalStops{margin-top:28px;border-top:2px solid var(--line)}
 #optionalStops>h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;margin:22px 0 4px}
-.optional-stop .stop-main{grid-template-columns:minmax(0,1fr) 174px;gap:18px}
-.optional-stop .stop-main>div{min-width:0}
-.optional-stop .stop-photo{justify-self:end}
-@media(max-width:650px){.optional-stop .stop-main{grid-template-columns:minmax(0,1fr)}.optional-stop .stop-photo{grid-column:1;justify-self:start}}
+#optionalStops .optional-stop{display:block;padding:24px 0}
+#optionalStops .optional-stop .stop-time{padding:0;margin-bottom:8px}
+#optionalStops .optional-stop .stop-main{display:block}
+#optionalStops .optional-stop .stop-photo{width:min(100%,320px);margin-top:16px}
+#optionalStops .optional-stop .stop-thumb{width:100%;height:180px}
+#optionalStops .optional-stop .stop-photo figcaption{max-width:none}
