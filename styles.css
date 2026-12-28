@@ -21,12 +21,16 @@ html[lang="ko"] body,html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3,ht
 
 .hours-status.open{color:#167a42;font-weight:800}.hours-status.closed{color:#a53931;font-weight:800}.hours-status.unknown{color:#6b716c;font-weight:700}
 
-/* Optional suggestions keep the photo below the full-width description. */
-#optionalStops{margin-top:28px;border-top:2px solid var(--line)}
-#optionalStops>h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;margin:22px 0 4px}
-#optionalStops .optional-stop{display:block;padding:24px 0}
-#optionalStops .optional-stop .stop-time{padding:0;margin-bottom:8px}
-#optionalStops .optional-stop .stop-main{display:block}
-#optionalStops .optional-stop .stop-photo{width:min(100%,320px);margin-top:16px}
-#optionalStops .optional-stop .stop-thumb{width:100%;height:180px}
-#optionalStops .optional-stop .stop-photo figcaption{max-width:none}
+/* Optional cards use their own layout so main-stop grids cannot squeeze them. */
+#optionalStops{margin-top:32px;border-top:2px solid var(--line)}
+#optionalStops>h3{font-family:'Playfair Display',Georgia,serif;font-size:24px;font-weight:500;margin:24px 0 4px}
+.optional-card{display:block;max-width:100%;padding:24px 0;border-bottom:1px solid #e9e9e2}
+.optional-card-time{color:var(--green);font-size:12px;font-weight:700;margin-bottom:10px}
+.optional-card h4{font-family:'Playfair Display',Georgia,serif;font-size:clamp(22px,3vw,30px);font-weight:500;line-height:1.2;margin:0 0 8px}
+.optional-card p{color:#65746a;font-size:13px;line-height:1.6;margin:0 0 8px}
+.optional-card .optional-card-address{font-size:11px;color:#416f61}
+.optional-card-map{display:inline-block;color:var(--green);font-size:12px;font-weight:700;text-decoration:none;border-bottom:1px solid #b8c6ba;margin-top:4px}
+.optional-card-photo{width:min(100%,320px);margin:18px 0 0}
+.optional-card-photo img{display:block;width:100%;height:auto;max-height:220px;object-fit:cover;border-radius:8px}
+.optional-card-photo figcaption{font-size:9px;line-height:1.45;color:#78867e;margin-top:5px;overflow-wrap:anywhere}
+.optional-card-photo figcaption a{color:#5c756a;text-decoration:underline;text-decoration-color:#b8c6ba}
