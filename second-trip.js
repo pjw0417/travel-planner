@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:9,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:10,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -21,19 +21,21 @@ N('Times Square public ball-drop viewing','타임스스퀘어 일반 볼 드롭 
 ]),
 D('Midtown to Sushiichi','미드타운에서 스시이치까지','A slower January 1 through Midtown, ending near the 7 PM dinner.','1월 1일은 미드타운을 여유롭게 둘러보고 오후 7시 저녁 식사 근처에서 마무리.',[
 'Sleep in after the ball drop. Museum and store holiday hours may differ; confirm before booking.',
-'Route: Joe’s Pizza Broadway for lunch → MoMA → Fifth Avenue/Rockefeller → west across Midtown → Sushiichi. Leave a travel buffer before dinner.',
+'Route: Joe’s Pizza Broadway for lunch → MoMA → Fifth Avenue → Ralph Lauren on Madison Avenue → Rockefeller → Sushiichi. Allow 20–25 minutes from Louis Vuitton to Ralph Lauren and leave a dinner travel buffer.',
 'Sushiichi dinner is planned for 7 PM at 640 10th Ave.'
 ],[
 '볼 드롭 다음 날이므로 늦게 시작하세요. 미술관과 매장 신정 영업시간을 확인하세요.',
-'동선: 조스 피자 브로드웨이에서 점심 → MoMA → 5번가/록펠러 → 미드타운 서쪽 → 스시이치.',
+'동선: 조스 피자 브로드웨이 점심 → MoMA → 5번가 → 매디슨 애비뉴 랄프 로렌 → 록펠러 → 스시이치. 이동 시간을 넉넉히 잡으세요.',
 '오후 7시 스시이치 저녁 식사. 주소: 640 10th Ave.'
 ],[
 N('Joe’s Pizza Broadway','조스 피자 브로드웨이','11:30–12:10',40.7547,-73.9876,'Priority lunch stop.','우선 방문할 점심 피자 가게.','1435 Broadway, New York, NY 10018'),
 S('Museum of Modern Art (MoMA)','12:30–14:30','Main museum visit; confirm New Year’s Day hours.'),
 S('Tiffany & Co. The Landmark','14:45–15:15','Browse if open on New Year’s Day.'),
 S('Louis Vuitton 57th Street','15:20–15:50','Browse if open on New Year’s Day.'),
-S('Rockefeller Christmas Tree','16:05–16:30','Photos on the way west.'),
-N('Midtown free shopping','미드타운 자유 쇼핑','16:30–18:10',40.758,-73.984,'Browse around Rockefeller Center and west toward Sushiichi; keep the pace flexible.','록펠러 센터에서 스시이치 방향으로 여유롭게 쇼핑.'),
+S('Ralph Lauren Men’s Flagship','16:15–16:45','Shop the Madison Avenue flagship; confirm New Year’s Day hours.'),
+S('Ralph Lauren Women’s & Home','16:50–17:20','Shop the nearby women’s and home flagship; confirm holiday hours.'),
+S('Rockefeller Christmas Tree','17:45–18:00','Photos on the way west.'),
+N('Midtown free shopping','미드타운 자유 쇼핑','18:00–18:20',40.758,-73.984,'Short flexible browse near Rockefeller Center before heading to dinner.','저녁 식사 전 록펠러 센터 근처를 짧게 둘러보세요.'),
 N('Sushiichi dinner','스시이치 저녁 식사','19:00',40.7616441,-73.9936575,'Planned dinner at 7 PM.','오후 7시 예정된 저녁 식사.','640 10th Ave, New York, NY 10036')
 ]),
 D('Liberty ferry & Lower Manhattan','자유의 여신상 페리와 로어맨해튼','One northbound route from Battery Park through the Financial District and WTC.','배터리 파크에서 금융가와 WTC까지 북쪽으로 이어지는 동선.',[
@@ -99,8 +101,6 @@ N('JFK flight departure','JFK 항공편 출발','18:55',40.6413,-73.7781,'Flight
 // These are alternatives within the relevant neighborhood, not extra timed stops.
 secondTrip.days[1].optionalStops=[
 S('SUMMIT One Vanderbilt','Optional · Midtown alternative','Choose this instead of another Midtown attraction; reserve an entry time.'),
-S('Ralph Lauren Men’s Flagship','Optional · Upper East Side detour','Pair with the women’s store if replacing the Midtown shopping block.'),
-S('Ralph Lauren Women’s & Home','Optional · Upper East Side detour','Near the men’s flagship; allow travel back to Sushiichi.'),
 S('Guggenheim Museum','Optional · Upper East Side detour','Choose this or The Met as a longer museum alternative.'),
 S('The Metropolitan Museum of Art','Optional · Upper East Side detour','Allow several hours and leave enough time to reach the 7 PM dinner.')
 ];
