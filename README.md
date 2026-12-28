@@ -28,7 +28,7 @@ No build step or server is needed.
 
 ## Itinerary revisions
 
-The trip selector starts with only the December 31–January 5 second trip and the Christmas trip. Existing browser data is trimmed to those two trips once, preserving their edits and visit checkmarks. The second trip includes the two planned dinners, a full SoHo day, a full DUMBO and Williamsburg day, and a light JFK departure day.
+The trip selector starts with only New Years trip (December 31–January 5) and the Christmas trip. Existing browser data is trimmed to those two trips once, preserving their edits and visit checkmarks. The second trip includes the two planned dinners, a full SoHo day, a full DUMBO and Williamsburg day, and a light JFK departure day.
 
 ## Shared place photos
 
