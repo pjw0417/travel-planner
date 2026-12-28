@@ -10,8 +10,8 @@ const SHARED_PHOTOS={
   "Sushiichi dinner": {"src":"photos/places/Sushiichi-9378-scaled.jpg"},
   "Carlotto dinner": {"src":"photos/places/carlotto.jpg"},
   "DUMBO waterfront & Brooklyn Bridge Park": {"src":"photos/places/53-dumbo-waterfront.jpg","source":"https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge,_Dumbo.jpg","artist":"Francesca.hyanna19","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0"},
-  "Williamsburg shopping district": {"src":"photos/places/52-williamsburg.jpg","source":"https://commons.wikimedia.org/wiki/File:Bedford_Av_and_N_7_St_Williamsburg.jpg","artist":"LWYang","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","context":"area"},
-  "Williamsburg free shopping": {"src":"photos/places/52-williamsburg.jpg","source":"https://commons.wikimedia.org/wiki/File:Bedford_Av_and_N_7_St_Williamsburg.jpg","artist":"LWYang","license":"CC BY 2.0","licenseUrl":"https://creativecommons.org/licenses/by/2.0","context":"area"},
+  "Williamsburg shopping district": {"src":"photos/places/52-williamsburg.jpg","context":"area"},
+  "Williamsburg free shopping": {"src":"photos/places/52-williamsburg.jpg","context":"area"},
   "Nearby Chelsea browsing": {"src":"photos/places/06-chelsea-market.jpg","source":"https://commons.wikimedia.org/wiki/File:Chelsea_Market_(11600876326).jpg","artist":"Mack Male from Edmonton, AB, Canada","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0","context":"area"},
   "Penn Station → Jamaica → JFK": {"src":"photos/places/54-penn-station.jpg","source":"https://commons.wikimedia.org/wiki/File:Penn_Station_33rd_St._Entrance,_Apr_18_2022.jpg","artist":"D. Benjamin Miller","license":"CC0","context":"station"},
   "Statue City Cruises": {
