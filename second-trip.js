@@ -1,0 +1,98 @@
+// December 31, 2026 – January 5, 2027. Existing trips remain in browser storage.
+const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=>[stop.name,stop]));
+const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
+const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
+const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
+const secondTrip={revision:5,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
+'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
+'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
+'NYC lists public viewer entrances at W 45th, 49th, 52nd, and 56th Streets from 6th or 8th Avenue, opening at 3 PM. Enter as early as practical; expect to remain until midnight.',
+'Public viewing has no restrooms or reentry. Follow NYPD instructions and check the event rules before leaving the hotel.'
+],[
+'오전 10:32 JFK 도착. 입국 절차와 호텔 이동에 약 1.5~2시간을 예상하세요.',
+'호텔 카운터에 짐을 맡기고 입장 전에 식사와 화장실을 마치세요.',
+'뉴욕시 안내에 따르면 45·49·52·56번가의 6번 또는 8번 애비뉴 쪽 입구가 오후 3시에 열립니다. 가능한 일찍 입장하세요.',
+'일반 관람구역에는 화장실과 재입장이 없습니다. 현장 경찰 지시와 행사 규정을 확인하세요.'
+],[
+{...N('JFK arrival','JFK 도착','10:32',40.6413,-73.7781,'Flight lands at JFK.','JFK 도착.'),travelMode:'transit'},
+{...S('Hotel arrival & check-in','12:30–13:30','Leave luggage with the hotel counter; check-in may be later.'),travelMode:'transit'},
+N('Times Square public ball-drop viewing','타임스스퀘어 일반 볼 드롭 관람','14:00–00:15',40.758,-73.9855,'Queue at an official entrance; public viewing opens at 3 PM. Stay for the midnight ball drop.','공식 입구에서 대기. 일반 관람구역은 오후 3시 개방, 자정 볼 드롭까지 머무르기.')
+]),
+D('Midtown to Sushiichi','미드타운에서 스시이치까지','A slower January 1 through Midtown, ending near the 7 PM dinner.','1월 1일은 미드타운을 여유롭게 둘러보고 오후 7시 저녁 식사 근처에서 마무리.',[
+'Sleep in after the ball drop. Museum and store holiday hours may differ; confirm before booking.',
+'Route: MoMA → Fifth Avenue/Rockefeller → west across Midtown → Joe’s Pizza Broadway → Sushiichi. Allow 20–30 minutes between the last two stops and dinner.',
+'Sushiichi dinner is planned for 7 PM at 640 10th Ave.'
+],[
+'볼 드롭 다음 날이므로 늦게 시작하세요. 미술관과 매장 신정 영업시간을 확인하세요.',
+'동선: MoMA → 5번가/록펠러 → 미드타운 서쪽 → 조스 피자 브로드웨이 → 스시이치.',
+'오후 7시 스시이치 저녁 식사. 주소: 640 10th Ave.'
+],[
+S('Museum of Modern Art (MoMA)','11:30–13:30','Main museum visit; confirm New Year’s Day hours.'),
+S('Tiffany & Co. The Landmark','13:45–14:30','Browse if open on New Year’s Day.'),
+S('Louis Vuitton 57th Street','14:35–15:15','Browse if open on New Year’s Day.'),
+S('Rockefeller Christmas Tree','15:30–16:00','Photos on the way west.'),
+N('Midtown free shopping','미드타운 자유 쇼핑','16:00–17:15',40.758,-73.984,'Browse around Rockefeller Center and west toward Broadway; keep the pace flexible.','록펠러 센터에서 브로드웨이 서쪽으로 여유롭게 쇼핑.'),
+N('Joe’s Pizza Broadway','조스 피자 브로드웨이','17:30–18:00',40.7547,-73.9876,'Priority pizza stop; keep it light before dinner.','우선 방문할 피자 가게. 저녁 식사 전 가볍게.','1435 Broadway, New York, NY 10018'),
+N('Sushiichi dinner','스시이치 저녁 식사','19:00',40.7616441,-73.9936575,'Planned dinner at 7 PM.','오후 7시 예정된 저녁 식사.','640 10th Ave, New York, NY 10036')
+]),
+D('Liberty ferry & Lower Manhattan','자유의 여신상 페리와 로어맨해튼','One northbound route from Battery Park through the Financial District and WTC.','배터리 파크에서 금융가와 WTC까지 북쪽으로 이어지는 동선.',[
+'Book Statue City Cruises in advance. Its winter schedule lists Battery Park departures beginning at 8:30 AM; allow time for security.',
+'The single Statue City Cruises stop covers the ferry, Liberty Island, and the return. Confirm whether Ellis Island is included in your ticket and time budget.',
+'After returning to Battery Park, walk north through Wall Street and the 9/11 Memorial to Century 21. Leave a long shopping block.'
+],[
+'스태추 시티 크루즈를 미리 예약하세요. 겨울 시간표상 배터리 파크 첫 출발은 오전 8:30입니다.',
+'스태추 시티 크루즈 한 장소에 페리, 리버티섬, 귀환을 포함합니다.',
+'귀환 후 월스트리트와 9/11 메모리얼을 지나 센추리 21에서 넉넉히 쇼핑하세요.'
+],[
+N('Statue City Cruises','스태추 시티 크루즈','08:00–12:00',40.7033,-74.017,'Security, ferry to Liberty Island, island visit, and return to Battery Park.','보안검색, 리버티섬 왕복 페리와 섬 방문.','Battery Park, New York, NY 10004'),
+S('Charging Bull','12:10–12:25'),S('Wall Street','12:25–12:50'),S('Printemps New York','13:00–14:00'),
+S('9/11 Memorial','14:15–14:45'),S('Oculus','14:45–15:10'),S('Century 21','15:15–17:30','Unhurried shopping before returning to the hotel.')
+]),
+D('Full SoHo day & Carlotto','소호 쇼핑 하루와 카를로토','A full day for Nolita and SoHo shops, then the 6 PM dinner near Union Square.','놀리타와 소호 쇼핑에 하루를 쓰고 유니언스퀘어 근처 오후 6시 저녁 식사.',[
+'Keep most of the day free for shops. Work south from Nolita through Broadway, Mercer, Greene, and Wooster.',
+'Leave SoHo by about 5:15 PM for Carlotto; allow around 25–35 minutes by subway or taxi, plus a buffer.',
+'Carlotto dinner is planned for 6 PM at 100 E 19th St.'
+],[
+'놀리타에서 소호의 브로드웨이, 머서, 그린, 우스터 거리로 남하하며 쇼핑 시간을 넉넉히 두세요.',
+'오후 5:15쯤 소호에서 카를로토로 출발하고 이동 여유를 두세요.',
+'오후 6시 카를로토 저녁 식사. 주소: 100 E 19th St.'
+],[
+S('Black Seed Bagels','09:30–10:00','Optional breakfast if desired; Apollo is scheduled in Williamsburg.'),
+S('Aimé Leon Dore','10:15–11:00','Browse Nolita; confirm any timed entry.'),S('Buck Mason Nolita','11:00–11:30'),
+S('Supreme','11:35–12:05'),S('Lombardi’s Pizza','12:15–13:00','Lunch; flexible timing.'),
+S('Prada Broadway Epicenter','13:10–13:45'),S('Stüssy','13:45–14:15'),S('KITH Manhattan','14:15–14:45'),
+S('SoHo free shopping','14:45–17:10','Long open block across Mercer, Greene, Wooster, and Broadway. Include breaks as needed.'),
+N('Carlotto dinner','카를로토 저녁 식사','18:00',40.7374367,-73.9876492,'Planned dinner at 6 PM.','오후 6시 예정된 저녁 식사.','100 E 19th St, New York, NY 10003')
+]),
+D('Full Brooklyn day','브루클린 하루','DUMBO waterfront in the morning, then Williamsburg shopping and Apollo Bagels.','오전 덤보 강변, 오후 윌리엄스버그 쇼핑과 아폴로 베이글.',[
+'Take the subway or ferry to DUMBO. Walk Washington Street → waterfront → Brooklyn Bridge Park.',
+'Travel from DUMBO to Williamsburg by ferry or subway; budget around 30–45 minutes including waits.',
+'Use the rest of the afternoon for Williamsburg shops. Apollo Bagels at 133 N 7th St is on the shopping route; confirm Sunday holiday hours.'
+],[
+'지하철이나 페리로 덤보에 가서 워싱턴 스트리트 → 강변 → 브루클린 브리지 파크로 걸으세요.',
+'덤보에서 윌리엄스버그까지 대기 포함 약 30~45분을 잡으세요.',
+'오후는 윌리엄스버그 쇼핑에 사용하세요. N 7th St의 아폴로 베이글 방문.'
+],[
+S('DUMBO / Washington Street','09:30–10:00','Manhattan Bridge photos.'),
+N('DUMBO waterfront & Brooklyn Bridge Park','덤보 강변과 브루클린 브리지 파크','10:00–11:45',40.7024,-73.995,'Walk the waterfront and browse nearby shops.','강변을 걷고 주변 상점을 둘러보세요.'),
+{...N('Williamsburg shopping district','윌리엄스버그 쇼핑 거리','12:30–13:00',40.7179,-73.9595,'Arrive by subway or ferry; browse Bedford Avenue.','지하철이나 페리로 이동해 베드퍼드 애비뉴 쇼핑.'),travelMode:'transit'},
+N('Apollo Bagels Williamsburg','아폴로 베이글 윌리엄스버그','13:00–13:30',40.7179,-73.958,'Priority bagel stop on N 7th Street.','N 7th Street의 우선 방문 베이글 가게.','133 N 7th St, Brooklyn, NY 11249'),
+N('Williamsburg free shopping','윌리엄스버그 자유 쇼핑','13:30–17:30',40.7179,-73.9595,'Continue browsing at your own pace.','속도에 맞춰 쇼핑을 계속하세요.')
+]),
+D('Easy departure day','여유로운 출발일','Stay near the hotel, collect luggage, then take the train via Jamaica to JFK.','호텔 근처에서 가볍게 시간을 보내고 짐을 찾아 자메이카역 경유 JFK로 이동.',[
+'Check out and leave bags with the hotel. Keep the morning flexible; no cross-city sightseeing.',
+'Collect bags before leaving for Penn Station. Take LIRR to Jamaica, then AirTrain to your JFK terminal.',
+'JFK flight departs at 6:55 PM, but boarding and checked-bag deadlines are earlier. Aim to reach the terminal by about 2:55 PM; leave the hotel around 1 PM and check the day’s train schedules and your airline’s bag-drop cutoff.'
+],[
+'체크아웃 후 호텔에 짐을 맡기고 오전은 가볍게 보내세요.',
+'짐을 찾은 뒤 펜역에서 LIRR로 자메이카역까지, 이어 에어트레인으로 JFK 터미널까지 이동하세요.',
+'JFK 항공편은 오후 6:55 출발이지만 탑승과 위탁 수하물 마감은 더 이릅니다. 오후 2:55쯤 터미널 도착을 목표로 오후 1시쯤 호텔을 떠나세요. 열차 시간과 항공사 수하물 마감 시간을 확인하세요.'
+],[
+S('Hotel checkout / luggage storage','09:30','Check out and leave bags with the hotel counter.'),
+N('Nearby Chelsea or Flatiron browsing','첼시 또는 플랫아이언 가벼운 산책','10:00–11:45',40.7457,-73.9933,'Optional short walk and early lunch near the hotel.','호텔 근처에서 짧게 산책하고 이른 점심 식사.'),
+S('Hotel / collect luggage','11:45–13:00','Pick up all bags and walk to Penn Station by 1 PM.'),
+{...N('Penn Station → Jamaica → JFK','펜역 → 자메이카역 → JFK','13:00–14:55',40.7506,-73.9935,'LIRR from Penn Station to Jamaica; transfer to JFK AirTrain. Allow for queues, waits, and the walk to bag drop.','펜역에서 LIRR로 자메이카역, JFK 에어트레인으로 환승. 줄과 대기, 수하물 카운터까지 이동 시간 포함.','Penn Station, New York, NY 10119'),travelMode:'transit'},
+N('JFK flight departure','JFK 항공편 출발','18:55',40.6413,-73.7781,'Flight departs at 6:55 PM.','오후 6:55 항공편 출발.')
+])
+]};

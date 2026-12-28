@@ -28,7 +28,7 @@ No build step or server is needed.
 
 ## Itinerary revisions
 
-The revised plan is added as a new active trip when this version first opens. An older saved trip, its custom stops, and its visit checkmarks remain available in the trip selector. The update is applied once; later edits to the revised plan are not overwritten on reload.
+The December 31–January 5 second-trip plan is added as a new active trip when this version first opens. It includes the two planned dinners, a full SoHo day, a full DUMBO and Williamsburg day, and a light JFK departure day. Earlier saved trips, custom stops, and visit checkmarks remain available in the trip selector. The update is applied once; later edits to the revised plan are not overwritten on reload.
 
 ## Shared place photos
 
