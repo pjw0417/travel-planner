@@ -20,3 +20,11 @@
 html[lang="ko"] body,html[lang="ko"] h1,html[lang="ko"] h2,html[lang="ko"] h3,html[lang="ko"] button,html[lang="ko"] input,html[lang="ko"] textarea,html[lang="ko"] select{font-family:"Gowun Dodum",sans-serif}
 
 .hours-status.open{color:#167a42;font-weight:800}.hours-status.closed{color:#a53931;font-weight:800}.hours-status.unknown{color:#6b716c;font-weight:700}
+
+/* Optional suggestions have no visit checkbox, so their content starts at the first column. */
+#optionalStops{margin-top:28px;border-top:2px solid var(--line)}
+#optionalStops>h3{font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:500;margin:22px 0 4px}
+.optional-stop .stop-main{grid-template-columns:minmax(0,1fr) 174px;gap:18px}
+.optional-stop .stop-main>div{min-width:0}
+.optional-stop .stop-photo{justify-self:end}
+@media(max-width:650px){.optional-stop .stop-main{grid-template-columns:minmax(0,1fr)}.optional-stop .stop-photo{grid-column:1;justify-self:start}}
