@@ -1,5 +1,4 @@
 const SHARED_PHOTOS={
-  "Top of the Rock": {"src":"photos/places/59-top-of-rock.webp"},
   "JFK arrival": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "JFK flight departure": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "Hotel arrival & check-in": {"src":"photos/places/55-hilton-fashion-district.avif"},

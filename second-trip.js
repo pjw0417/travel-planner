@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:12,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:13,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -108,9 +108,7 @@ S('RAKU SOHO','Optional · SoHo meal','Nearby udon option if you want to replace
 S('A Pasta Bar','Optional · SoHo meal','Nearby pasta option; reserve if choosing it instead of another meal.'),
 S('Dover Street Market New York','Optional · near Carlotto','Fashion stop on Lexington Avenue near the dinner area; check Sunday hours.')
 ];
-secondTrip.days[4].optionalStops=[
-N('Top of the Rock','탑 오브 더 락','Optional · after 18:30',40.7587,-73.9791,'Evening Midtown detour after Williamsburg. Allow 30–45 minutes to travel back and reserve an entry time.','윌리엄스버그 쇼핑 후 미드타운 야경 선택 코스. 이동에 30~45분을 잡고 입장 시간을 예약하세요.','50 W 50th St, New York, NY 10112')
-];
+secondTrip.days[4].optionalStops=[];
 secondTrip.days[5].optionalStops=[
 S('Whitney Museum of American Art','Optional · morning alternative','Requires a longer excursion; choose this instead of other browsing and leave promptly for luggage pickup.')
 ];
