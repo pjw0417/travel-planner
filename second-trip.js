@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:13,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:14,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -98,6 +98,11 @@ N('JFK flight departure','JFK 항공편 출발','18:55',40.6413,-73.7781,'Flight
 ])
 ]};
 // These are alternatives within the relevant neighborhood, not extra timed stops.
+secondTrip.days[0].optionalStops=[
+S('Whitney Museum of American Art','Optional · before Times Square','Choose one museum only if you reach the hotel early. Confirm December 31 hours, allow travel back to Midtown, and leave enough time to enter the ball-drop viewing area.'),
+S('Guggenheim Museum','Optional · before Times Square','Upper East Side detour. Choose one museum only if arrival and luggage drop run early; confirm holiday hours and allow travel to Times Square before viewing fills.'),
+S('The Metropolitan Museum of Art','Optional · before Times Square','Upper East Side detour. A short visit would be possible only with an early hotel arrival; confirm holiday hours and allow travel to Times Square before viewing fills.')
+];
 secondTrip.days[1].optionalStops=[
 S('SUMMIT One Vanderbilt','Optional · Midtown alternative','Choose this instead of another Midtown attraction; reserve an entry time.'),
 S('Guggenheim Museum','Optional · Upper East Side detour','Choose this or The Met as a longer museum alternative.'),
