@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:14,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:15,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -67,19 +67,22 @@ S('Prada Broadway Epicenter','13:10–13:45'),S('Stüssy','13:45–14:15'),S('KI
 S('SoHo free shopping','14:45–17:10','Long open block across Mercer, Greene, Wooster, and Broadway. Include breaks as needed.'),
 N('Carlotto dinner','카를로토 저녁 식사','18:00',40.7374367,-73.9876492,'Planned dinner at 6 PM.','오후 6시 예정된 저녁 식사.','100 E 19th St, New York, NY 10003')
 ]),
-D('Full Brooklyn day','브루클린 하루','DUMBO waterfront in the morning, then Williamsburg shopping and Apollo Bagels.','오전 덤보 강변, 오후 윌리엄스버그 쇼핑과 아폴로 베이글.',[
+D('Brooklyn & SUMMIT','브루클린과 서밋','DUMBO and Williamsburg shopping, then the booked 8 PM SUMMIT visit.','덤보와 윌리엄스버그 쇼핑 후 오후 8시 예약된 서밋 방문.',[
 'Take the subway or ferry to DUMBO. Walk Washington Street → waterfront → Brooklyn Bridge Park.',
 'Travel from DUMBO to Williamsburg by ferry or subway; budget around 30–45 minutes including waits.',
-'Use the rest of the afternoon for Williamsburg shops. Apollo Bagels at 133 N 7th St is a required stop on the shopping route; confirm Monday holiday hours.'
+'Use the afternoon for Williamsburg shops. Apollo Bagels at 133 N 7th St is a required stop; confirm Monday holiday hours.',
+'SUMMIT One Vanderbilt is booked for 8 PM. Eat before leaving Williamsburg; allow about 45–60 minutes to reach Midtown and arrive before your entry time.'
 ],[
 '지하철이나 페리로 덤보에 가서 워싱턴 스트리트 → 강변 → 브루클린 브리지 파크로 걸으세요.',
 '덤보에서 윌리엄스버그까지 대기 포함 약 30~45분을 잡으세요.',
-'오후는 윌리엄스버그 쇼핑에 사용하세요. N 7th St의 아폴로 베이글 방문.'
+'오후는 윌리엄스버그 쇼핑에 사용하세요. N 7th St의 아폴로 베이글 방문.',
+'서밋 원 밴더빌트 오후 8시 예약. 윌리엄스버그에서 저녁을 먹고 미드타운까지 45~60분 이동 시간을 잡으세요.'
 ],[
 S('DUMBO / Washington Street','09:30–10:00','Manhattan Bridge photos.'),
 N('DUMBO waterfront & Brooklyn Bridge Park','덤보 강변과 브루클린 브리지 파크','10:00–11:45',40.7024,-73.995,'Walk the waterfront and browse nearby shops.','강변을 걷고 주변 상점을 둘러보세요.'),
 {...N('Apollo Bagels Williamsburg','아폴로 베이글 윌리엄스버그','12:30–13:00',40.7179,-73.958,'Priority bagel stop on N 7th Street after arriving from DUMBO.','덤보에서 이동한 뒤 N 7th Street의 우선 방문 베이글 가게.','133 N 7th St, Brooklyn, NY 11249'),travelMode:'transit'},
-N('Williamsburg free shopping','윌리엄스버그 자유 쇼핑','13:00–17:30',40.7179,-73.9595,'One unhurried shopping block around Bedford Avenue and N 6th–N 8th Streets.','베드퍼드 애비뉴와 N 6~8번가에서 여유롭게 자유 쇼핑.')
+N('Williamsburg free shopping','윌리엄스버그 자유 쇼핑','13:00–18:30',40.7179,-73.9595,'Unhurried shopping around Bedford Avenue and N 6th–N 8th Streets; eat before leaving for SUMMIT.','베드퍼드 애비뉴와 N 6~8번가에서 쇼핑하고 서밋으로 가기 전에 저녁 식사.'),
+{...S('SUMMIT One Vanderbilt','20:00–21:30','Booked entry at 8 PM. Travel from Williamsburg and arrive a little early.'),travelMode:'transit'}
 ]),
 D('Easy departure day','여유로운 출발일','Stay near the hotel, collect luggage, then take the train via Jamaica to JFK.','호텔 근처에서 가볍게 시간을 보내고 짐을 찾아 자메이카역 경유 JFK로 이동.',[
 'Check out and leave bags with the hotel. Keep the morning flexible; no cross-city sightseeing.',
@@ -104,7 +107,6 @@ S('Guggenheim Museum','Optional · before Times Square','Upper East Side detour.
 S('The Metropolitan Museum of Art','Optional · before Times Square','Upper East Side detour. A short visit would be possible only with an early hotel arrival; confirm holiday hours and allow travel to Times Square before viewing fills.')
 ];
 secondTrip.days[1].optionalStops=[
-S('SUMMIT One Vanderbilt','Optional · Midtown alternative','Choose this instead of another Midtown attraction; reserve an entry time.'),
 S('Guggenheim Museum','Optional · Upper East Side detour','Choose this or The Met as a longer museum alternative.'),
 S('The Metropolitan Museum of Art','Optional · Upper East Side detour','Allow several hours and leave enough time to reach the 7 PM dinner.')
 ];
