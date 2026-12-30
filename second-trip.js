@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:15,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:16,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -38,18 +38,22 @@ S('Rockefeller Christmas Tree','17:45–18:00','Photos on the way west.'),
 N('Midtown free shopping','미드타운 자유 쇼핑','18:00–18:20',40.758,-73.984,'Short flexible browse near Rockefeller Center before heading to dinner.','저녁 식사 전 록펠러 센터 근처를 짧게 둘러보세요.'),
 N('Sushiichi dinner','스시이치 저녁 식사','19:00',40.7616441,-73.9936575,'Planned dinner at 7 PM.','오후 7시 예정된 저녁 식사.','640 10th Ave, New York, NY 10036')
 ]),
-D('Liberty ferry & Lower Manhattan','자유의 여신상 페리와 로어맨해튼','One northbound route from Battery Park through the Financial District and WTC.','배터리 파크에서 금융가와 WTC까지 북쪽으로 이어지는 동선.',[
+D('Liberty ferry & Lower Manhattan','자유의 여신상 페리와 로어맨해튼','Ferry, Financial District shopping, SeaGlass Carousel, then the 9/11 Memorial and Oculus.','페리와 금융가 쇼핑 후 시글라스 회전목마, 9/11 메모리얼과 오큘러스.',[
 'Book Statue City Cruises in advance. Its winter schedule lists Battery Park departures beginning at 8:30 AM; allow time for security.',
 'The single Statue City Cruises stop covers the ferry, Liberty Island, and the return. Confirm whether Ellis Island is included in your ticket and time budget.',
-'After returning to Battery Park, walk north through Wall Street and the 9/11 Memorial to Century 21. Leave a long shopping block.'
+'Visit Century 21 before the 9/11 Memorial and Oculus. SeaGlass Carousel follows Century 21; allow time to walk south to The Battery and back north afterward.',
+'SeaGlass Carousel is planned within the stated Saturday 11 AM–6 PM hours; check its day-of operating status.'
 ],[
 '스태추 시티 크루즈를 미리 예약하세요. 겨울 시간표상 배터리 파크 첫 출발은 오전 8:30입니다.',
 '스태추 시티 크루즈 한 장소에 페리, 리버티섬, 귀환을 포함합니다.',
-'귀환 후 월스트리트와 9/11 메모리얼을 지나 센추리 21에서 넉넉히 쇼핑하세요.'
+'센추리 21 쇼핑 후 배터리 파크의 시글라스 회전목마를 방문하고 9/11 메모리얼과 오큘러스로 돌아갑니다.',
+'시글라스 회전목마는 토요일 오전 11시~오후 6시 운영 시간 안에 계획했습니다. 당일 운영 여부를 확인하세요.'
 ],[
 N('Statue City Cruises','스태추 시티 크루즈','08:00–12:00',40.7033,-74.017,'Security, ferry to Liberty Island, island visit, and return to Battery Park.','보안검색, 리버티섬 왕복 페리와 섬 방문.','Battery Park, New York, NY 10004'),
 S('Charging Bull','12:10–12:25'),S('Wall Street','12:25–12:50'),S('Printemps New York','13:00–14:00'),
-S('9/11 Memorial','14:15–14:45'),S('Oculus','14:45–15:10'),S('Century 21','15:15–17:30','Unhurried shopping before returning to the hotel.')
+S('Century 21','14:15–15:35','Unhurried shopping before SeaGlass Carousel.'),
+N('SeaGlass Carousel','시글라스 회전목마','16:00–16:30',40.7036,-74.0161,'Walk south to The Battery for the carousel; allow time to return north afterward.','배터리 파크의 회전목마 방문 후 북쪽으로 다시 이동하세요.','17 State St, New York, NY 10004'),
+S('9/11 Memorial','16:55–17:20'),S('Oculus','17:20–17:45')
 ]),
 D('Full SoHo day & Carlotto','소호 쇼핑 하루와 카를로토','A full day for Nolita and SoHo shops, then the 6 PM dinner near Union Square.','놀리타와 소호 쇼핑에 하루를 쓰고 유니언스퀘어 근처 오후 6시 저녁 식사.',[
 'Keep most of the day free for shops. Work south from Nolita through Broadway, Mercer, Greene, and Wooster.',

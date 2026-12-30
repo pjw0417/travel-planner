@@ -1,4 +1,5 @@
 const SHARED_PHOTOS={
+  "SeaGlass Carousel": {"src":"photos/places/60-seaglass-carousel.jpg","source":"https://commons.wikimedia.org/wiki/File:SeaGlass_Carousel_at_Battery_Park.jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "JFK arrival": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "JFK flight departure": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "Hotel arrival & check-in": {"src":"photos/places/55-hilton-fashion-district.avif"},
