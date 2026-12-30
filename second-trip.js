@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:16,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:17,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -55,21 +55,24 @@ S('Century 21','14:15–15:35','Unhurried shopping before SeaGlass Carousel.'),
 N('SeaGlass Carousel','시글라스 회전목마','16:00–16:30',40.7036,-74.0161,'Walk south to The Battery for the carousel; allow time to return north afterward.','배터리 파크의 회전목마 방문 후 북쪽으로 다시 이동하세요.','17 State St, New York, NY 10004'),
 S('9/11 Memorial','16:55–17:20'),S('Oculus','17:20–17:45')
 ]),
-D('Full SoHo day & Carlotto','소호 쇼핑 하루와 카를로토','A full day for Nolita and SoHo shops, then the 6 PM dinner near Union Square.','놀리타와 소호 쇼핑에 하루를 쓰고 유니언스퀘어 근처 오후 6시 저녁 식사.',[
+D('SoHo, Carlotto & holiday tree','소호, 카를로토와 크리스마스트리','A full SoHo shopping day, 6 PM dinner near Union Square, then the Washington Square Park tree after dark.','소호 쇼핑 후 유니언스퀘어 근처 오후 6시 저녁 식사, 밤에는 워싱턴 스퀘어 파크 트리.',[
 'Keep most of the day free for shops. Work south from Nolita through Broadway, Mercer, Greene, and Wooster.',
 'Leave SoHo by about 5:15 PM for Carlotto; allow around 25–35 minutes by subway or taxi, plus a buffer.',
-'Carlotto dinner is planned for 6 PM at 100 E 19th St.'
+'Carlotto dinner is planned for 6 PM at 100 E 19th St.',
+'After dinner, head south to Washington Square Park for the lit tree; confirm it is still on display January 3.'
 ],[
 '놀리타에서 소호의 브로드웨이, 머서, 그린, 우스터 거리로 남하하며 쇼핑 시간을 넉넉히 두세요.',
 '오후 5:15쯤 소호에서 카를로토로 출발하고 이동 여유를 두세요.',
-'오후 6시 카를로토 저녁 식사. 주소: 100 E 19th St.'
+'오후 6시 카를로토 저녁 식사. 주소: 100 E 19th St.',
+'저녁 식사 후 워싱턴 스퀘어 파크 트리를 보러 남쪽으로 이동하세요. 1월 3일 전시 여부를 확인하세요.'
 ],[
 S('Black Seed Bagels','09:30–10:00','Optional breakfast if desired; Apollo is scheduled in Williamsburg.'),
 S('Aimé Leon Dore','10:15–11:00','Browse Nolita; confirm any timed entry.'),S('Buck Mason Nolita','11:00–11:30'),
 S('Supreme','11:35–12:05'),S('Lombardi’s Pizza','12:15–13:00','Lunch; flexible timing.'),
 S('Prada Broadway Epicenter','13:10–13:45'),S('Stüssy','13:45–14:15'),S('KITH Manhattan','14:15–14:45'),
 S('SoHo free shopping','14:45–17:10','Long open block across Mercer, Greene, Wooster, and Broadway. Include breaks as needed.'),
-N('Carlotto dinner','카를로토 저녁 식사','18:00',40.7374367,-73.9876492,'Planned dinner at 6 PM.','오후 6시 예정된 저녁 식사.','100 E 19th St, New York, NY 10003')
+N('Carlotto dinner','카를로토 저녁 식사','18:00',40.7374367,-73.9876492,'Planned dinner at 6 PM.','오후 6시 예정된 저녁 식사.','100 E 19th St, New York, NY 10003'),
+N('Washington Square Park Christmas Tree','워싱턴 스퀘어 파크 크리스마스트리','19:45–20:15',40.7314,-73.9972,'See the tree under the arch after dinner, if it is still on display.','저녁 식사 후 아치 아래 트리를 보세요. 1월 3일 전시 여부를 확인하세요.','Washington Square Park, New York, NY 10012')
 ]),
 D('Brooklyn & SUMMIT','브루클린과 서밋','DUMBO and Williamsburg shopping, then the booked 8 PM SUMMIT visit.','덤보와 윌리엄스버그 쇼핑 후 오후 8시 예약된 서밋 방문.',[
 'Take the subway or ferry to DUMBO. Walk Washington Street → waterfront → Brooklyn Bridge Park.',

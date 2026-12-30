@@ -1,4 +1,5 @@
 const SHARED_PHOTOS={
+  "Washington Square Park Christmas Tree": {"src":"photos/places/61-washington-square-tree.jpg","source":"https://commons.wikimedia.org/wiki/File:Washington_square.jpg","artist":"Pundit","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "SeaGlass Carousel": {"src":"photos/places/60-seaglass-carousel.jpg","source":"https://commons.wikimedia.org/wiki/File:SeaGlass_Carousel_at_Battery_Park.jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "JFK arrival": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
   "JFK flight departure": {"src":"photos/places/50-jfk.jpg","source":"https://commons.wikimedia.org/wiki/File:JFK_Airport_Tower_and_Terminal.jpg","artist":"Eheik","license":"Public domain"},
