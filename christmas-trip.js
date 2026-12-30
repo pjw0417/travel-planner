@@ -34,6 +34,7 @@ function christmasTrip(){
 }
 // Only confirmed published hours produce an open/closed label. Others stay unverified.
 const VISIT_HOURS={
+ 'Hershey’s Chocolate World Times Square':{label:'10 AM–12 AM',source:'https://hersheystreats.com/chocolate-world-times-square/'},
  'Museum of Modern Art (MoMA)':{byDate:{'2026-12-24':'10:30 AM–3 PM','2026-12-25':null,'2026-12-26':'9:30 AM–7 PM','2026-12-31':'9:30 AM–7 PM','2027-01-01':'9:30 AM–8:30 PM'},label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/'},
  'Whitney Museum of American Art':{byDate:{'2026-12-22':'10:30 AM–6 PM','2026-12-24':'10:30 AM–5 PM','2026-12-25':null,'2026-12-31':'10:30 AM–5 PM'},label:'10:30 AM–6 PM',source:'https://whitney.org/visit'},
  'The Metropolitan Museum of Art':{byDate:{'2026-12-23':null,'2026-12-25':null,'2027-01-01':null,'2027-01-02':'10 AM–9 PM'},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},

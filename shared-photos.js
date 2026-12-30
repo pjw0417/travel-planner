@@ -1,4 +1,5 @@
 const SHARED_PHOTOS={
+  "Hershey’s Chocolate World Times Square": {"src":"photos/places/63-hersheys-chocolate-world.jpg","source":"https://commons.wikimedia.org/wiki/File:Inside_Hershey%27s_Chocolate_World_NYC.jpg","artist":"TaurusEmerald","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "Statue of Liberty view from The Battery": {"src":"photos/places/62-statue-from-battery.jpg","source":"https://commons.wikimedia.org/wiki/File:Statue_of_Liberty_at_Dusk.jpg","artist":"A.jo","license":"Public domain","context":"distant view"},
   "Washington Square Park Christmas Tree": {"src":"photos/places/61-washington-square-tree.jpg","source":"https://commons.wikimedia.org/wiki/File:Washington_square.jpg","artist":"Pundit","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},
   "SeaGlass Carousel": {"src":"photos/places/60-seaglass-carousel.jpg","source":"https://commons.wikimedia.org/wiki/File:SeaGlass_Carousel_at_Battery_Park.jpg","artist":"Rhododendrites","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"},

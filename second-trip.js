@@ -3,7 +3,7 @@ const secondSource=new Map(revisedInitial.days.flatMap(day=>day.stops).map(stop=
 const S=(name,time,note='',address='')=>{const p=structuredClone(secondSource.get(name));p.id=crypto.randomUUID();p.time=time;p.note=note||p.note;p.address=address||p.address;return p};
 const N=(name,nameKo,time,lat,lon,note,noteKo,address='')=>R(name,nameKo,time,lat,lon,note,noteKo,address);
 const D=(title,titleKo,note,noteKo,tips,tipsKo,stops)=>({title,titleKo,note,noteKo,tips,tipsKo,stops});
-const secondTrip={revision:18,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
+const secondTrip={revision:19,start:'2026-12-31',end:'2027-01-05',hotel:structuredClone(revisedInitial.hotel),days:[
 D('Arrival & Times Square','도착과 타임스스퀘어','JFK arrival, hotel luggage drop, then the New Year’s Eve ball drop.','JFK 도착, 호텔에 짐을 맡긴 뒤 타임스스퀘어 볼 드롭 관람.',[
 'Flight lands at JFK at 10:32 AM. Allow roughly 1.5–2 hours for arrival formalities and the trip to the hotel; timing is an estimate.',
 'Leave all luggage at the hotel counter. Eat and use a restroom before entering the public viewing area.',
@@ -35,7 +35,7 @@ S('Louis Vuitton 57th Street','15:20–15:50','Browse if open on New Year’s Da
 S('Ralph Lauren Men’s Flagship','16:15–16:45','Shop the Madison Avenue flagship; confirm New Year’s Day hours.'),
 S('Ralph Lauren Women’s & Home','16:50–17:20','Shop the nearby women’s and home flagship; confirm holiday hours.'),
 S('Rockefeller Christmas Tree','17:45–18:00','Photos on the way west.'),
-N('Midtown free shopping','미드타운 자유 쇼핑','18:00–18:20',40.758,-73.984,'Short flexible browse near Rockefeller Center before heading to dinner.','저녁 식사 전 록펠러 센터 근처를 짧게 둘러보세요.'),
+N('Hershey’s Chocolate World Times Square','허쉬 초콜릿 월드 타임스스퀘어','18:05–18:30',40.7593,-73.9843,'Browse the chocolate shop after Rockefeller; confirm New Year’s Day hours and leave time to reach dinner.','록펠러 방문 후 초콜릿 매장을 둘러보세요. 신정 영업시간을 확인하고 저녁 식사 이동 시간을 남기세요.','20 Times Square, 701 7th Ave, New York, NY 10036'),
 N('Sushiichi dinner','스시이치 저녁 식사','19:00',40.7616441,-73.9936575,'Planned dinner at 7 PM.','오후 7시 예정된 저녁 식사.','640 10th Ave, New York, NY 10036')
 ]),
 D('Guggenheim & Lower Manhattan','구겐하임과 로어맨해튼','Guggenheim first, Financial District shopping, then a Statue of Liberty view and SeaGlass Carousel at The Battery.','구겐하임 방문 후 금융가 쇼핑, 배터리 파크에서 자유의 여신상 조망과 시글라스 회전목마.',[
