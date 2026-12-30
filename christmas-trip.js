@@ -37,7 +37,7 @@ const VISIT_HOURS={
  'Museum of Modern Art (MoMA)':{byDate:{'2026-12-24':'10:30 AM–3 PM','2026-12-25':null,'2026-12-26':'9:30 AM–7 PM','2026-12-31':'9:30 AM–7 PM','2027-01-01':'9:30 AM–8:30 PM'},label:'10:30 AM–5:30 PM',source:'https://www.moma.org/visit/'},
  'Whitney Museum of American Art':{byDate:{'2026-12-22':'10:30 AM–6 PM','2026-12-24':'10:30 AM–5 PM','2026-12-25':null,'2026-12-31':'10:30 AM–5 PM'},label:'10:30 AM–6 PM',source:'https://whitney.org/visit'},
  'The Metropolitan Museum of Art':{byDate:{'2026-12-23':null,'2026-12-25':null,'2027-01-01':null,'2027-01-02':'10 AM–9 PM'},label:'10 AM–5 PM',source:'https://www.metmuseum.org/plan-your-visit'},
- 'Guggenheim Museum':{byDate:{'2026-12-24':'10:30 AM–4 PM','2026-12-25':null,'2026-12-26':'9:30 AM–6:30 PM'},source:'https://www.guggenheim.org/plan-your-visit'},
+ 'Guggenheim Museum':{byDate:{'2026-12-24':'10:30 AM–4 PM','2026-12-25':null,'2026-12-26':'9:30 AM–6:30 PM'},label:'10:30 AM–5:30 PM',source:'https://www.guggenheim.org/plan-your-visit'},
  'Chelsea Market':{byDate:{'2026-12-25':null,'2026-12-31':'7 AM–10 PM','2027-01-01':'7 AM–10 PM'},label:'7 AM–10 PM',source:'https://www.chelseamarket.com/visit'},
  'Little Island':{label:'6 AM–9 PM',source:'https://littleisland.org/rules-faq/'},
  'Black Seed Bagels':{byDate:{'2026-12-24':'7 AM–2 PM','2026-12-25':null},label:'7 AM–4 PM',source:'https://www.blackseedbagels.com/nolita-bagel-coffee-shop/'},
